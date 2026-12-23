@@ -13,6 +13,7 @@ class Category(Enum):
     ARCHIVE = "Arkiv"
     DISK_IMAGE = "Diskbilete"
     PROGRAM = "Program og bibliotek"
+    GAME = "Speldata"
     DATA = "Data og databasar"
     FONT = "Skrifttypar"
     OTHER = "Anna"
@@ -39,6 +40,10 @@ _EXTENSIONS = {
     Category.DISK_IMAGE: "iso img dmg vhd vhdx vmdk vdi qcow2 sparseimage",
     Category.PROGRAM: (
         "exe dll msi msix sys so dylib a o lib obj apk aab ipa pkg deb rpm appimage node wasm"
+    ),
+    # Generelle endingar som .archive er med fordi store filer med dei nesten alltid er spel.
+    Category.GAME: (
+        "pak archive bif vpk bsa ba2 ucas utoc uasset umap assets ress bank wad pck rpf forge gcf"
     ),
     Category.DATA: (
         "db sqlite sqlite3 mdb accdb parquet feather arrow h5 hdf5 npy npz pkl dat bin log bak "

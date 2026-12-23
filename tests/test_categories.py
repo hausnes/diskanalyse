@@ -22,6 +22,7 @@ def test_extension_of(name, expected):
 def test_categorize():
     assert categorize(".mp4") is Category.VIDEO
     assert categorize(".flac") is Category.AUDIO
+    assert categorize(".pak") is Category.GAME
     assert categorize("") is Category.OTHER
     assert categorize(".ukjend") is Category.OTHER
 

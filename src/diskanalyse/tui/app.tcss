@@ -1,0 +1,19 @@
+.title { text-style: bold; padding: 1 1 0 1; }
+.hint { color: $text-muted; padding: 0 1; }
+#disks { height: auto; max-height: 60%; margin: 1; }
+#path { margin: 0 1; }
+
+ScanScreen { align: center middle; }
+#scan-box { width: 80%; max-width: 100; height: auto; border: round $primary; padding: 1 2; }
+#scan-box Static { margin-bottom: 1; }
+#current { height: 1; color: $text-muted; }
+
+#summary { padding: 0 1; background: $panel; }
+#breadcrumb { padding: 0 1; text-style: bold; }
+ResultScreen TabbedContent, ResultScreen ContentSwitcher, ResultScreen TabPane { height: 1fr; }
+ResultScreen DataTable { height: 1fr; }
+#limit-row, #duplicate-row { height: 3; }
+#limit-row Label, #duplicate-row Label { padding: 1; }
+#limit, #duplicate-min { width: 14; }
+#duplicate-status { padding: 0 1; height: auto; max-height: 2; }
+#duplicate-bar { margin: 0 1; }

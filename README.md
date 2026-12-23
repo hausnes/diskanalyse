@@ -6,10 +6,44 @@ Programmet les berre; det slettar eller endrar aldri filene det analyserer.
 ## Status
 
 - [x] Kjerne: diskliste, skanning, kategoriar og statistikk
-- [ ] Terminal-app (Textual)
-- [ ] Duplikatsøk
-- [ ] GUI (PySide6)
+- [x] Terminal-app (Textual)
+- [x] Duplikatsøk
+- [x] GUI (PySide6)
 - [ ] Ferdige programfiler (PyInstaller)
+
+## Bruk
+
+### GUI
+
+```sh
+diskanalyse-gui                # vel disk eller mappe i vindauget
+diskanalyse-gui ~/Downloads    # skann ei mappe med ein gong
+```
+
+Fana «Mapper» viser mappa som tabell og som treemap, der arealet svarar til plassbruken.
+Dobbeltklikk for å opne ei mappe, i tabellen eller i treemapen.
+
+### Terminal
+
+```sh
+diskanalyse                    # vel disk eller mappe i appen
+diskanalyse ~/Downloads        # skann ei mappe med ein gong
+diskanalyse --grense 0,5       # framhev filer på minst 0,5 GB (standard er 1)
+```
+
+| Tast | Handling |
+|---|---|
+| Enter | Vel disk, eller opne mappe |
+| Backspace | Gå opp ei mappe |
+| Tab, piltastar | Flytt mellom faner og rader |
+| Esc | Avbryt skanninga |
+| N | Ny analyse |
+| Q | Avslutt |
+
+Duplikatsøket startar du sjølv i fana «Duplikat». Det samanliknar først storleik, så litt av
+innhaldet og til slutt heile innhaldet (SHA-256). Skyfiler som ikkje er lasta ned, blir hoppa over.
+«Å spare» er plassen du frigjer ved å behalde éi fil i kvar gruppe. APFS-klonar deler alt plass, så
+dei tel ikkje med der.
 
 ## Utvikling
 

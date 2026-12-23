@@ -19,7 +19,7 @@ from .platform_info import (
     is_cloud_only,
 )
 
-DEFAULT_RECORD_MIN_SIZE = 1024 * 1024
+DEFAULT_RECORD_MIN_SIZE = 1_000_000
 DEFAULT_TOP_COUNT = 1000
 _PROGRESS_INTERVAL = 0.1
 

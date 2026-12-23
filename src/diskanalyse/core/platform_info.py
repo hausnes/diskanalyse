@@ -2,6 +2,7 @@
 
 import os
 import stat
+import struct
 import sys
 
 IS_MACOS = sys.platform == "darwin"
@@ -72,3 +73,21 @@ def allowed_devices(root: str) -> set[int]:
         if devices & system_pair:
             devices |= system_pair
     return devices
+
+
+def clone_id(path: str) -> int | None:
+    """ID for dataa til ei APFS-fil. Filer med same ID deler plass på disken."""
+    if not IS_MACOS:
+        return None
+    import ctypes
+
+    getattrlist = ctypes.CDLL(None, use_errno=True).getattrlist
+    # struct attrlist med ATTR_CMNEXT_CLONEID i forkattr, sjå getattrlist(2).
+    request = ctypes.create_string_buffer(struct.pack("=HHIIIII", 5, 0, 0, 0, 0, 0, 0x100), 24)
+    reply = ctypes.create_string_buffer(12)
+    # FSOPT_ATTR_CMN_EXTENDED | FSOPT_NOFOLLOW
+    options = ctypes.c_ulong(0x20 | 0x1)
+    if getattrlist(os.fsencode(path), request, reply, ctypes.c_size_t(12), options) != 0:
+        return None
+    length, value = struct.unpack("=IQ", reply.raw)
+    return value if length == 12 and value else None
