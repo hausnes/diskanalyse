@@ -1,0 +1,42 @@
+DISKANALYSE
+
+Finn ut kva som tek plass på ein disk eller i ei mappe.
+Programmet les berre. Det endrar eller slettar aldri filene det analyserer.
+
+
+INNHALD
+
+macOS     Diskanalyse.app er programmet med vindauge.
+          diskanalyse er terminal-programmet.
+Windows   Diskanalyse-GUI\Diskanalyse-GUI.exe er programmet med vindauge.
+          diskanalyse.exe er terminal-programmet.
+Linux     Diskanalyse-GUI/Diskanalyse-GUI er programmet med vindauge.
+          diskanalyse er terminal-programmet.
+
+Programmet med vindauge krev macOS 14.4 eller nyare på Mac.
+På Windows og Linux må heile mappa Diskanalyse-GUI liggje samla.
+
+
+FØRSTE GONG DU OPNAR PROGRAMMET
+
+Programmet er ikkje signert, så maskina di kan åtvare deg. Opne det berre om du
+har lasta det ned frå prosjektet si eiga side på GitHub.
+
+macOS     Prøv å opne programmet, og lukk åtvaringa. Gå så til
+          Systeminnstillingar > Personvern og sikkerheit, og vel «Opne likevel».
+Windows   Vel «Meir informasjon» og så «Køyr likevel».
+
+
+FULL TILGANG PÅ MACOS
+
+For å få med alle mapper kan du gje programmet «Full disktilgang» under
+Systeminnstillingar > Personvern og sikkerheit. Brukar du terminal-programmet,
+er det terminalen som treng tilgangen.
+
+
+LISENSAR
+
+Diskanalyse er fri programvare under MIT-lisensen.
+Mappa «lisensar» har lisensane til programvara Diskanalyse byggjer på.
+Vindauget brukar Qt og PySide6 under LGPL v3. Kjeldekoden ligg på
+https://code.qt.io/cgit/pyside/pyside-setup.git

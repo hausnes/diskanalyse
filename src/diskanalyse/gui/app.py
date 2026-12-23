@@ -16,6 +16,11 @@ def main() -> None:
 
     app = QApplication(sys.argv[:1])
     app.setApplicationName("Diskanalyse")
+    if args.self_test:
+        from .selftest import run
+
+        run(app)
+        return
     window = MainWindow(args.limit)
     window.show()
     if args.path is not None:

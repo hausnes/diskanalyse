@@ -13,8 +13,8 @@ from diskanalyse.gui.treemap import _GROUPS
 
 @pytest.fixture
 def tree(tmp_path):
-    (tmp_path / "<b>musikk" / "album").mkdir(parents=True)
-    (tmp_path / "<b>musikk" / "album" / "a.mp3").write_bytes(os.urandom(2_000_000))
+    (tmp_path / "&amp;musikk" / "album").mkdir(parents=True)
+    (tmp_path / "&amp;musikk" / "album" / "a.mp3").write_bytes(os.urandom(2_000_000))
     data = os.urandom(3_000_000)
     (tmp_path / "film.mp4").write_bytes(data)
     (tmp_path / "kopi.mp4").write_bytes(data)
@@ -43,7 +43,7 @@ def column(table, number=0):
 
 
 def test_browse_folders(page, qtbot):
-    folder = f"<b>musikk{os.sep}"
+    folder = f"&amp;musikk{os.sep}"
     assert column(page.folders) == ["film.mp4", "kopi.mp4", folder, "(mindre filer)"]
     page.folders.selectRow(0)
     qtbot.keyClick(page.folders, Qt.Key.Key_Return)  # Ei fil kan ikkje opnast.
@@ -51,13 +51,13 @@ def test_browse_folders(page, qtbot):
 
     page.folders.selectRow(2)
     qtbot.keyClick(page.folders, Qt.Key.Key_Return)
-    assert page.current.name == "<b>musikk"
-    assert "&lt;b&gt;musikk" in page.breadcrumb.text()
+    assert page.current.name == "&amp;musikk"
+    assert "&amp;amp;musikk" in page.breadcrumb.text()
     assert page.treemap.node is page.current
 
     page.go_up()
     assert page.current is page.result.root
-    assert page.folders.selected_target().name == "<b>musikk"
+    assert page.folders.selected_target().name == "&amp;musikk"
     assert not page.up_button.isEnabled()
 
 
@@ -77,7 +77,7 @@ def test_every_category_has_a_color():
 
 def test_sorting(page):
     page.folders.sortByColumn(0, Qt.SortOrder.AscendingOrder)
-    assert column(page.folders)[0] == "(mindre filer)"
+    assert column(page.folders)[-1] == "kopi.mp4"
     page.folders.sortByColumn(1, Qt.SortOrder.DescendingOrder)
     assert column(page.folders)[-1] == "(mindre filer)"
 

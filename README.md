@@ -9,7 +9,7 @@ Programmet les berre; det slettar eller endrar aldri filene det analyserer.
 - [x] Terminal-app (Textual)
 - [x] Duplikatsøk
 - [x] GUI (PySide6)
-- [ ] Ferdige programfiler (PyInstaller)
+- [x] Ferdige programfiler (PyInstaller)
 
 ## Bruk
 
@@ -45,6 +45,28 @@ innhaldet og til slutt heile innhaldet (SHA-256). Skyfiler som ikkje er lasta ne
 «Å spare» er plassen du frigjer ved å behalde éi fil i kvar gruppe. APFS-klonar deler alt plass, så
 dei tel ikkje med der.
 
+## Ferdige programfiler
+
+Programfilene treng ikkje Python. `LES-MEG.txt` i pakken forklarer kva du skal opne, og korleis du
+kjem forbi åtvaringa om at programmet ikkje er signert.
+
+Bygg for maskina du sit på (resultatet hamnar i `dist/`):
+
+```sh
+pip install -e ".[build]"
+python distribution/make.py
+```
+
+GitHub Actions byggjer for macOS (Apple Silicon og Intel), Windows og Linux:
+
+- **Prøvebygg:** Actions > Bygg > Run workflow. Filene ligg under «Artifacts» på køyringa.
+- **Ny versjon:** endre `__version__` i `src/diskanalyse/__init__.py`, commit, og push ein tag med
+  same nummer, til dømes `git tag v0.1.0 && git push origin v0.1.0`. Då blir det laga eit utkast
+  under Releases, som du sjølv publiserer.
+
+GUI-en krev macOS 14.4 eller nyare på Mac (kravet kjem frå Qt 6.12).
+Linux-bygget krev om lag same glibc som Ubuntu 24.04, eller nyare.
+
 ## Utvikling
 
 Krev Python 3.12 eller nyare.
@@ -79,3 +101,8 @@ for f in result.largest_files(10):
 - Skymapper som ikkje er lasta ned, blir hoppa over, slik at skanninga ikkje startar nedlasting.
 - På macOS treng terminalen «Full disktilgang» for å sjå alt. Det som ikkje kan lesast, hamnar i
   `result.errors`.
+
+## Lisens
+
+[MIT](LICENSE). Dei ferdige programfilene inneheld òg Qt og PySide6 (LGPL v3) og andre pakkar med
+eigne lisensar. Dei ligg i mappa `lisensar` i kvar pakke.

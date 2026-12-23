@@ -3,6 +3,7 @@
 import argparse
 import os
 
+from . import __version__
 from .formatting import GB, parse_size
 
 
@@ -14,7 +15,7 @@ def _limit(text: str) -> int:
 
 
 def parse_arguments(program: str) -> argparse.Namespace:
-    """Gjev `path` (str eller None) og `limit` (byte)."""
+    """Gjev `path` (str eller None), `limit` (byte) og `self_test`."""
     parser = argparse.ArgumentParser(
         prog=program, description="Finn ut kva som tek plass på ein disk eller i ei mappe."
     )
@@ -29,6 +30,9 @@ def parse_arguments(program: str) -> argparse.Namespace:
         metavar="GB",
         help="framhev filer på minst så mange GB (standard: 1)",
     )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    # Brukt av distribution/make.py for å prøve dei ferdigbygde programma.
+    parser.add_argument("--self-test", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.path is not None:
         path = os.path.expanduser(args.path)

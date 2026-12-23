@@ -27,4 +27,9 @@ class DiskanalyseApp(App[None]):
 
 def main() -> None:
     args = parse_arguments("diskanalyse")
+    if args.self_test:
+        from .selftest import run
+
+        run()
+        return
     DiskanalyseApp(args.path, args.limit).run()
