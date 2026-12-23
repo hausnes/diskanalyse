@@ -4,6 +4,7 @@ Køyr frå kvar som helst: python distribution/make.py
 Resultatet hamnar i dist/.
 """
 
+import os
 import platform
 import re
 import shutil
@@ -29,12 +30,15 @@ def build(output: Path) -> None:
     """Byggjer dei to programma samtidig. Dei er uavhengige av kvarandre."""
 
     def run(name: str) -> None:
+        # PyInstaller toler ikkje at to bygg deler mellomlagring samtidig.
+        cache = ROOT / "build" / f"{name}-cache"
         subprocess.run(
             [sys.executable, "-m", "PyInstaller", "--noconfirm", "--log-level=WARN"]
             + ["--distpath", str(output), "--workpath", str(ROOT / "build" / name)]
             + [str(HERE / f"{name}.spec")],
             check=True,
             cwd=ROOT,
+            env={**os.environ, "PYINSTALLER_CONFIG_DIR": str(cache)},
         )
 
     with ThreadPoolExecutor() as pool:
